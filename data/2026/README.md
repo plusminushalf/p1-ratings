@@ -32,6 +32,13 @@ Sprint weekends fold into the round's single rating set — the show publishes o
 
 None yet. When an out-of-range commitment is confirmed against audio, it gets a line here: round, driver, cell, what was said, what was stored, and why.
 
+## Verified escalations
+
+Escalated cells whose final state a human confirmed against the episode (audio or the on-screen rating cards):
+
+- **R1 Australia — Ocon, `tommy_rating` = 6.** Captions rendered "a 6.5 10"; audio and the on-screen rating card confirm 6 (verified 2026-08-05). Hosts don't give half marks — see extraction rule 8.
+- **R1 Australia — Sainz, `fan_rating` stays blank permanently.** No fan value was read out on air for Sainz (verified 2026-08-05). The episode is ground truth, so the cell records the absence.
+
 ## Rounds & episodes
 
 The 2026 season runs a revised 23-round calendar: the Saudi Arabian GP was cancelled and the Bahrain GP moved to Round 16 (4 Oct, held at Sepang). Round numbers below are the revised official numbering. Sprint weekends among raced rounds: R2, R4, R5, R9.
@@ -54,7 +61,7 @@ Audio feed: [acast RSS](https://feeds.acast.com/public/shows/63e24225436c3600111
 
 ## Provenance & verification
 
-- **Per rating:** the primary source is the episode's machine transcript on [podscripts.co](https://podscripts.co) (locate by episode title), read with the extraction rules below. Garbled, absurd, or missing values escalate up the chain: YouTube captions, then episode audio. **Audio always wins.**
+- **Per rating:** the primary source is the episode's machine transcript on [podscripts.co](https://podscripts.co) (locate by episode title), read with the extraction rules below. Garbled, absurd, or missing values escalate up the chain: YouTube captions, then the video's on-screen rating cards (frame grabs — see extraction rule 8), then episode audio. **Audio always wins.**
 - **Dataset-wide:** per-driver season averages computed from these CSVs are reconciled against the show's two mid-season averages specials ("Our 2026 mid-season F1 Driver Ratings: P22 to P11" and "P10 to P1", 3–4 Aug 2026, covering exactly R1–R11). Any driver whose average doesn't reconcile gets their rounds re-checked against audio.
 
 ## Extraction rules
@@ -68,6 +75,7 @@ Calibrated against the 2024 Chinese GP episode: hand-extraction with these rules
 5. **Anchor each driver block on its intro sentence** — "<Driver>, qualified Xth, finished Yth" is read from notes, far less garbled than banter, and the positions cross-check driver identity. Episodes run lowest-rated to P1.
 6. **Match drivers by alias, never exact name** — see the alias catalogue below.
 7. **Expect mid-number punctuation and line-break damage** ("I have gone for A. Four out of ten"; a number split across an ad-read boundary). Normalise whitespace and punctuation before matching commitment phrases.
+8. **Hosts commit whole numbers — and the video edit has rating cards.** The hosts don't give half marks (stated on air in R1 2026 and human-verified: a captioned "6.5" resolved to 6), so a fractional host grade in a transcript is ASR damage until proven otherwise. The YouTube edit also shows an on-screen card per rating — driver name, the number, and whose rating it is — so frame-grabs around a disputed moment are a verification source that sits before audio in the escalation chain. Trust the spoken context for driver identity, though: cards can mislabel (the R1 card at Tommy's Ocon 6 carried teammate Oliver Bearman's name).
 
 ## Alias catalogue
 
